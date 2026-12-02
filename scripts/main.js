@@ -2,65 +2,34 @@ const GOODREADS_USER_ID = '166643433';
 const GOODREADS_PROFILE_URL = 'https://www.goodreads.com/user/show/166643433-norman';
 const BOOKS_TO_SHOW = 8;
 const BAR_WIDTH = 24;
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const PROXY_PREFIXES = [
-    'https://cold-flower-83d6.normanbui23.workers.dev/?url=',
-    'https://corsproxy.io/?url=',
-    'https://api.allorigins.win/raw?url='
-];
+// Goodreads retired its RSS shelf feeds. This embed script is what is left: the 20 most recent
+// reads with title, author and rating. It sends no CORS headers, so it loads as a script tag.
+const WIDGET_URL = `https://www.goodreads.com/review/custom_widget/${GOODREADS_USER_ID}.Books?shelf=read&show_author=1&show_rating=1&show_title=1`;
+const WIDGET_TARGET_ID = 'gr_custom_widget_';
 
-const domParser = typeof DOMParser === 'undefined' ? null : new DOMParser();
-
-function shelfUrl(shelf) {
-    const sort = shelf === 'read' ? '&sort=date_read&order=d' : '';
-    return `https://www.goodreads.com/review/list_rss/${GOODREADS_USER_ID}?shelf=${shelf}${sort}`;
-}
-
-const PROXY_TIMEOUT_MS = 10000;
-
-function isRssFeed(text) {
-    if (!/<rss[\s>]/i.test(text)) return false;
-    if (!domParser) return true;
-    return !domParser.parseFromString(text, 'text/xml').getElementsByTagName('parsererror').length;
-}
-
-async function fetchViaProxy(prefix, url) {
-    const response = await fetch(prefix + encodeURIComponent(url), {
-        signal: AbortSignal.timeout(PROXY_TIMEOUT_MS)
+/** The widget script writes its markup into #gr_custom_widget_. A template keeps it inert (no cover or star image requests). */
+function loadWidget() {
+    return new Promise((resolve, reject) => {
+        const target = document.createElement('template');
+        target.id = WIDGET_TARGET_ID;
+        const script = document.createElement('script');
+        script.src = WIDGET_URL;
+        script.onload = () => resolve(target.content);
+        script.onerror = () => reject(new Error('Goodreads widget failed to load'));
+        document.body.append(target, script);
     });
-    if (!response.ok) throw new Error(`${prefix} responded ${response.status}`);
-    const text = await response.text();
-    // Proxies sometimes answer 200 with an error or bot-check page instead of the feed.
-    if (!isRssFeed(text)) throw new Error(`${prefix} did not return an RSS feed`);
-    return text;
 }
 
-/** Ask every proxy at once and take the first valid feed, so one hung or broken proxy can't block the rest. */
-async function fetchFeed(url) {
-    try {
-        return await Promise.any(PROXY_PREFIXES.map(prefix => fetchViaProxy(prefix, url)));
-    } catch (error) {
-        throw new Error(`All proxies failed for ${url}`, { cause: error });
-    }
-}
-
-function tagText(item, tagName) {
-    const element = item.getElementsByTagName(tagName)[0];
-    return element ? element.textContent.trim() : '';
-}
-
-function parseItems(xml, status) {
-    return [...domParser.parseFromString(xml, 'text/xml').getElementsByTagName('item')].map(item => {
-        const bookId = tagText(item, 'book_id');
+function parseBooks(widget) {
+    return [...widget.querySelectorAll('.gr_custom_each_container_')].map(entry => {
+        const link = entry.querySelector('.gr_custom_title_ a');
+        // The title links to the review, which needs a sign-in. The cover filename carries the book id.
+        const bookId = entry.querySelector('.gr_custom_book_container_ img')?.src.match(/\/(\d+)\.[^/]*$/)?.[1];
         return {
-            title: tagText(item, 'title'),
-            author: tagText(item, 'author_name'),
-            url: bookId ? `https://www.goodreads.com/book/show/${bookId}` : GOODREADS_PROFILE_URL,
-            pages: Number.parseInt(tagText(item, 'num_pages'), 10) || 0,
-            rating: Number.parseInt(tagText(item, 'user_rating'), 10) || 0,
-            publishedYear: Number.parseInt(tagText(item, 'book_published'), 10) || null,
-            readAt: tagText(item, 'user_read_at'),
-            status
+            title: link.textContent.trim(),
+            author: entry.querySelector('.gr_custom_author_ a')?.textContent.trim() ?? '',
+            url: bookId ? `https://www.goodreads.com/book/show/${bookId}` : link.href,
+            rating: entry.querySelectorAll('.gr_custom_rating_ img[src*="star_active"]').length
         };
     });
 }
@@ -79,54 +48,9 @@ export function chartText(title, rows) {
 }
 
 function barChart(title, rows) {
-    if (!rows.length) return null;
-
     const chart = document.createElement('pre');
     chart.textContent = chartText(title, rows);
     return chart;
-}
-
-function truncate(text, limit) {
-    return text.length > limit ? `${text.slice(0, limit - 1)}…` : text;
-}
-
-function buildCharts(finished, allBooks, year) {
-    const readThisYear = finished.filter(book => book.readAt && new Date(book.readAt).getFullYear() === year);
-
-    const monthly = new Array(12).fill(0);
-    readThisYear.forEach(book => {
-        const month = new Date(book.readAt).getMonth();
-        if (!Number.isNaN(month)) monthly[month] += 1;
-    });
-
-    const rated = finished.filter(book => book.rating > 0);
-    const ratings = rated.length
-        ? [5, 4, 3, 2, 1].map(stars => ({
-            label: `${stars} star`,
-            value: rated.filter(book => book.rating === stars).length
-        }))
-        : [];
-
-    const decades = Object.entries(allBooks.reduce((counts, book) => {
-        if (!book.publishedYear) return counts;
-        const decade = Math.floor(book.publishedYear / 10) * 10;
-        counts[decade] = (counts[decade] || 0) + 1;
-        return counts;
-    }, {}))
-        .sort(([left], [right]) => Number(left) - Number(right))
-        .map(([decade, count]) => ({ label: `${decade}s`, value: count }));
-
-    const recentPages = finished
-        .filter(book => book.pages > 0)
-        .slice(0, 6)
-        .map(book => ({ label: truncate(book.title, 28), value: book.pages }));
-
-    return [
-        barChart(`Books read by month, ${year}`, monthly.map((count, index) => ({ label: MONTHS[index], value: count }))),
-        barChart('Ratings given', ratings),
-        barChart('Publication decade', decades),
-        barChart('Pages per recent read', recentPages)
-    ].filter(Boolean);
 }
 
 function bookListItem(book) {
@@ -136,7 +60,7 @@ function bookListItem(book) {
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.textContent = book.title;
-    item.append(link, ` by ${book.author} (${book.status})`);
+    item.append(link, ` by ${book.author}`);
     return item;
 }
 
@@ -149,29 +73,21 @@ async function loadBooks() {
     statsElement.textContent = 'Loading reading data\u2026';
 
     try {
-        const [readingXml, readXml] = await Promise.all([
-            fetchFeed(shelfUrl('currently-reading')),
-            fetchFeed(shelfUrl('read'))
-        ]);
+        const books = parseBooks(await loadWidget());
+        if (!books.length) throw new Error('Goodreads widget had no books');
 
-        const reading = parseItems(readingXml, 'Reading');
-        const finished = parseItems(readXml, 'Read');
-        const year = new Date().getFullYear();
-        const readThisYear = finished.filter(book => book.readAt && new Date(book.readAt).getFullYear() === year);
-        const pagesThisYear = readThisYear.reduce((total, book) => total + book.pages, 0);
-        const ratedThisYear = readThisYear.filter(book => book.rating > 0);
-        const averageRating = ratedThisYear.length
-            ? (ratedThisYear.reduce((total, book) => total + book.rating, 0) / ratedThisYear.length).toFixed(1)
-            : null;
-
-        statsElement.textContent = [
-            `${readThisYear.length} books in ${year}`,
-            pagesThisYear ? `${pagesThisYear.toLocaleString()} pages` : null,
-            averageRating ? `avg. rating ${averageRating}/5` : null
-        ].filter(Boolean).join(' · ');
-
-        chartsElement.replaceChildren(...buildCharts(finished, [...reading, ...finished], year));
-        list.replaceChildren(...[...reading, ...finished].slice(0, BOOKS_TO_SHOW).map(bookListItem));
+        const rated = books.filter(book => book.rating > 0);
+        statsElement.textContent = '';
+        if (rated.length) {
+            const average = (rated.reduce((total, book) => total + book.rating, 0) / rated.length).toFixed(1);
+            statsElement.textContent = `avg. rating ${average}/5 over the last ${rated.length} rated reads`;
+            chartsElement.replaceChildren(barChart(`Ratings given, last ${rated.length} rated reads`,
+                [5, 4, 3, 2, 1].map(stars => ({
+                    label: `${stars} star`,
+                    value: rated.filter(book => book.rating === stars).length
+                }))));
+        }
+        list.replaceChildren(...books.slice(0, BOOKS_TO_SHOW).map(bookListItem));
     } catch (error) {
         console.error('Failed to load books from Goodreads:', error);
         const link = document.createElement('a');
