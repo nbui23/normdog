@@ -1,4 +1,4 @@
-# my-website
+# normdog
 
 Minimal personal website.
 
