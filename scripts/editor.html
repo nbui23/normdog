@@ -403,7 +403,7 @@
             bold: () => wrap('**', '**', 'bold text'),
             italic: () => wrap('*', '*', 'italic text'),
             link: () => {
-                const url = prompt('Link to (a web address, or another page like work.html):', 'https://');
+                const url = prompt('Link to (a web address):', 'https://');
                 if (url) replaceSelection((sel) => {
                     const label = sel || 'link text';
                     return { text: `[${label}](${url})`, selectFrom: 1, selectTo: 1 + label.length };

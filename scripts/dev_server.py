@@ -28,8 +28,6 @@ import build
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_WATCH_PATHS = (
     "index.html",
-    "work.html",
-    "detailed.html",
     "content",
     "styles.css",
     "scripts",

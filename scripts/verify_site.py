@@ -8,10 +8,9 @@ import build
 
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = [ROOT / "index.html", ROOT / "work.html", ROOT / "detailed.html"]
+PAGES = [ROOT / "index.html"]
 EXPECTED_SECTION_IDS = {
     "index.html": {"about", "reading", "work", "books"},
-    "work.html": {"value", "experience", "projects", "skills", "education"},
 }
 
 

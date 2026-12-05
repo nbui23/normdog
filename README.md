@@ -4,13 +4,8 @@ Minimal personal website.
 
 ## Writing
 
-Pages are written in Markdown in `content/`, one file per page:
-
-- `content/index.md` becomes `index.html` (the homepage)
-- `content/work.md` becomes `work.html` (work, projects, education)
-
-`index.html` and `work.html` are generated, so don't edit them by hand. `detailed.html`
-is a redirect to `work.html` so old links keep working.
+Pages are written in Markdown in `content/`. `content/index.md` becomes `index.html`
+(the homepage), which is generated, so don't edit it by hand.
 
 The easiest way to write is the editor:
 
@@ -50,7 +45,7 @@ http://127.0.0.1:5501/index.html
 
 It live-reloads on changes to:
 - `content/` (rebuilding the pages first)
-- `index.html`, `work.html`
+- `index.html`
 - `styles.css`
 - `scripts/`
 - `images/`
