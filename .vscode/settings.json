@@ -11,14 +11,14 @@
   },
   "liveServer.settings.ignoreFiles": [
     ".*/**",
-    "/Users/normanbui/Documents/my-website/.*/**",
+    "/Users/normanbui/Desktop/normdog/.*/**",
     "resume/**/*.aux",
     "resume/**/*.log",
     "resume/**/*.out",
     "resume/**/*.synctex.gz",
-    "/Users/normanbui/Documents/my-website/resume/**/*.aux",
-    "/Users/normanbui/Documents/my-website/resume/**/*.log",
-    "/Users/normanbui/Documents/my-website/resume/**/*.out",
-    "/Users/normanbui/Documents/my-website/resume/**/*.synctex.gz"
+    "/Users/normanbui/Desktop/normdog/resume/**/*.aux",
+    "/Users/normanbui/Desktop/normdog/resume/**/*.log",
+    "/Users/normanbui/Desktop/normdog/resume/**/*.out",
+    "/Users/normanbui/Desktop/normdog/resume/**/*.synctex.gz"
   ]
 }
