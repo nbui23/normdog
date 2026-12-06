@@ -19,6 +19,10 @@ paste a photo into it to copy it into `images/` and insert it. The **Cheat sheet
 lists all the formatting. `<!-- ... -->` hides text from the published page, which is handy
 for drafts.
 
+The **resume** tab edits `resume/master.tex`. Each save runs `resume/build.sh` (needs
+`pdflatex`), which rebuilds all three PDFs, and the preview shows the SWE version. LaTeX
+errors show above the editor.
+
 You can also edit the `.md` files in any editor while the dev server runs; it rebuilds on save.
 Without the dev server, run:
 

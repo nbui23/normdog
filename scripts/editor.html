@@ -151,6 +151,7 @@
         #help td:first-child { white-space: pre-wrap; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--code-bg); padding-left: 6px; }
         #help p { margin: 8px 0 0; color: var(--muted); }
 
+        body.tex #toolbar [data-action], body.tex #colour, body.tex #toggle-help, body.tex #help { display: none; }
         body.no-preview #preview-wrap { display: none; }
         body.no-preview #write { border-right: 0; }
 
@@ -224,6 +225,7 @@
         const statusEl = $('status');
         const preview = $('preview');
         const SAVE_DELAY_MS = 700;
+        const RESUME_PDF = '/resume/swe/Norman_Bui_Resume.pdf';
 
         const state = { name: null, version: null, saved: '', saveTimer: null, saving: null, previewScroll: 0, lastSection: null };
 
@@ -282,9 +284,11 @@
                 if (tab.dataset.name === name) tab.setAttribute('aria-current', 'page');
                 else tab.removeAttribute('aria-current');
             }
-            $('open-page').href = `/${name}.html`;
-            $('file').textContent = `content/${name}.md`;
-            preview.src = `/${name}.html`;
+            const isResume = name === 'resume';
+            document.body.classList.toggle('tex', isResume);
+            $('open-page').href = isResume ? RESUME_PDF : `/${name}.html`;
+            $('file').textContent = isResume ? 'resume/master.tex' : `content/${name}.md`;
+            preview.src = isResume ? RESUME_PDF : `/${name}.html`;
             showBuildError('');
             updateWordCount();
             setStatus('Saved', 'ok');
@@ -333,7 +337,7 @@
 
             if (status === 409) {
                 const useDisk = confirm(
-                    `content/${state.name}.md was changed somewhere else (another tab or editor) since you opened it.\n\n` +
+                    `${$('file').textContent} was changed somewhere else (another tab or editor) since you opened it.\n\n` +
                     'OK: load that version (your unsaved edits here are lost)\nCancel: keep what is here and overwrite it'
                 );
                 if (useDisk) {
@@ -351,6 +355,8 @@
             state.version = data.version;
             state.saved = text;
             showBuildError(data.buildError);
+            // A PDF has no live-reload script, so reload the resume preview by hand.
+            if (state.name === 'resume' && !data.buildError) preview.src = `${RESUME_PDF}?v=${Date.now()}`;
             if (data.buildError) setStatus('Saved, but the build failed', 'warn');
             else setStatus(dirty() ? 'Editing…' : 'Saved', dirty() ? '' : 'ok');
             if (dirty()) scheduleSave();
@@ -463,7 +469,7 @@
             input.click();
         }
 
-        const imageFiles = (list) => [...(list || [])].filter((f) => f.type.startsWith('image/'));
+        const imageFiles = (list) => state.name === 'resume' ? [] : [...(list || [])].filter((f) => f.type.startsWith('image/'));
 
         textEl.addEventListener('dragover', (event) => {
             if ([...event.dataTransfer.types].includes('Files')) { event.preventDefault(); textEl.classList.add('dragging'); }
