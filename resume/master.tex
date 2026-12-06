@@ -128,26 +128,24 @@
     \resumeSubheading{Canadian Tire Corporation}{Software Developer}{July 2026 - Present}
         \resumeItemListStart
             \ifdefined\flagAIML
-            \resumeItem{Built an internal tool that turns a service's source code into written documentation}
-            \resumeItem{Grounded every page in facts from the code; a claim-by-claim audit found \textbf{1.9\%} of \textbf{1,694} claims wrong or misleading}
-            \resumeItem{Cut the cost of each run \textbf{38x} by testing candidate AI models on real projects, with no loss in accuracy}
-            \resumeItem{Built an AI grader calibrated against human grades, and used it to A/B test \textbf{4} designs on \textbf{4} real projects}
+            \resumeItem{Built from scratch an AI agent that documents a codebase in \textbf{13} languages: code extracts every fact, and planner, writer and checker subagents write only the prose}
+            \resumeItem{Built an LLM judge calibrated to human grades, and used it to A/B test \textbf{4} designs on \textbf{4} real projects}
+            \resumeItem{A claim-by-claim audit of the output found \textbf{1.9\%} of \textbf{1,694} claims wrong or misleading}
+            \resumeItem{Cut AI cost per run \textbf{38x} by benchmarking candidate models on real projects, with no loss in accuracy}
             \else\ifdefined\flagQA
-            \resumeItem{Built an internal tool that reads a service's source code and writes its technical documentation automatically}
-            \resumeItem{Audited a \textbf{22}-page set claim by claim against the code: \textbf{1.9\%} of \textbf{1,694} claims were wrong or misleading}
-            \resumeItem{Checked \textbf{3} audience-specific documents per service against rules that forbid guessing a name, a direction, or an abbreviation}
-            \resumeItem{Rewrote the tool from TypeScript to Rust, with \textbf{1,100+} tests holding its output identical to the old version's}
+            \resumeItem{Built from scratch an AI tool that writes a codebase's technical documentation from its source code}
+            \resumeItem{Audited the output claim by claim against the code: \textbf{1.9\%} of \textbf{1,694} claims were wrong or misleading}
+            \resumeItem{Added automated checks that fix or drop citations pointing past their code (\textbf{10} broken to \textbf{0} of \textbf{2,100})}
+            \resumeItem{Built an LLM judge calibrated to human grades to score the generated pages}
             \else\ifdefined\flagSWE
-            \resumeItem{Built an AI tool that reads a codebase in any of \textbf{12} languages and searches Confluence for extra context, then writes documentation tracing every fact to the line of code or page it came from}
-            \resumeItem{Rewrote it from TypeScript to Rust (\textbf{100k+} lines, \textbf{1,100+} tests) with output identical to the original; shipped as a GitHub Copilot plugin that opens Azure DevOps pull requests}
-            \resumeItem{Designed a multi-agent step that ranks a codebase's most important parts before writing, plus a non-AI check that fixes or drops any citation pointing past its code (\textbf{10} broken to \textbf{0} of \textbf{2,100})}
-            \resumeItem{Made re-runs update only the pages whose code changed, keeping reviewers' edits and cutting re-run cost \textbf{40\%}}
-            \resumeItem{Cut AI cost per run \textbf{38x} by testing candidate models on real projects, with no loss in accuracy}
+            \resumeItem{Built from scratch an AI agent that documents a codebase in \textbf{13} languages, shipped as a coding-assistant plugin: a deterministic harness extracts every fact from the code and AI agents write only the prose}
+            \resumeItem{Orchestrated planner, writer and checker subagents, each scoped to the tools it uses, with retries from saved prompts, resumable runs, and a draft pull request at the end}
+            \resumeItem{Added harness checks that fix or drop citations pointing past their code (\textbf{10} broken to \textbf{0} of \textbf{2,100}) and incremental re-runs that keep reviewers' edits, cutting re-run cost \textbf{40\%}}
+            \resumeItem{Built evals: an LLM judge calibrated to a human answer key, and A/B coding-agent runs on hidden tests}
+            \resumeItem{Cut AI cost per run \textbf{38x} by benchmarking candidate models on real repos, with no loss in accuracy}
             \else
-            \resumeItem{Built an internal tool that reads a service's source code and writes its documentation, across \textbf{12} languages}
-            \resumeItem{Writes \textbf{3} documents off the same facts: a developer guide, an architecture page, and a plain-language page for non-engineers}
-            \resumeItem{Rewrote it from TypeScript to Rust with identical output, shipped as one program for \textbf{6} platforms}
-            \resumeItem{Audited \textbf{1,694} claims (\textbf{1.9\%} wrong or misleading) and cut the cost of each run \textbf{38x} by testing AI models}
+            \resumeItem{Built from scratch an AI tool that documents a codebase in \textbf{13} languages, for developers and non-engineers}
+            \resumeItem{Audited \textbf{1,694} claims (\textbf{1.9\%} wrong or misleading) and cut AI cost per run \textbf{38x} by testing models}
             \fi\fi\fi
         \resumeItemListEnd
 
