@@ -11,6 +11,7 @@ import os
 import posixpath
 import re
 import socket
+import subprocess
 import sys
 import threading
 import time
@@ -43,6 +44,8 @@ IMAGES_DIR = ROOT / "images"
 UPLOAD_SUFFIXES = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".avif", ".svg"}
 MAX_UPLOAD_BYTES = 20 * 1024 * 1024
 MAX_PAGE_BYTES = 2 * 1024 * 1024
+# The editor shows the resume as a page named "resume"; saving it runs resume/build.sh.
+RESUME_SOURCE = ROOT / "resume" / "master.tex"
 # Anything that feeds into the generated pages: a change here means rebuild.
 BUILD_INPUTS = ("content/", "styles.css", "scripts/main.js", "scripts/build.py", "images/logos/baby.jpeg")
 NEW_PAGE_TEMPLATE = """---
@@ -73,6 +76,23 @@ def run_build() -> str | None:
     if changed:
         print(f"[dev-server] built {', '.join(changed)}")
     return None
+
+
+def run_resume_build() -> str | None:
+    """Rebuild the resume PDFs. Returns the LaTeX errors, or None if the build worked."""
+    with _build_lock:
+        try:
+            result = subprocess.run(
+                ["bash", str(ROOT / "resume" / "build.sh")], capture_output=True, text=True, timeout=120
+            )
+        except (OSError, subprocess.TimeoutExpired) as error:
+            return f"resume build failed: {error}"
+    if result.returncode == 0:
+        print("[dev-server] built resume PDFs")
+        return None
+    lines = (result.stdout + result.stderr).splitlines()
+    errors = [line for i, line in enumerate(lines) if line.startswith("!") or (i and lines[i - 1].startswith("!"))]
+    return "\n".join(errors or lines[-20:])
 
 
 def needs_build(paths: Iterable[str]) -> bool:
@@ -376,12 +396,16 @@ class LiveReloadHandler(SimpleHTTPRequestHandler):
             except build.BuildError:
                 pass
             pages.append({"name": name, "title": meta.get("title", name)})
+        if RESUME_SOURCE.exists():
+            pages.append({"name": "resume", "title": "Resume (LaTeX)"})
         return pages
 
     @staticmethod
     def page_path(name: str) -> Path | None:
         if not isinstance(name, str) or not build.PAGE_NAME_RE.match(name):
             return None
+        if name == "resume":
+            return RESUME_SOURCE
         return build.CONTENT_DIR / f"{name}.md"
 
     @staticmethod
@@ -445,7 +469,8 @@ class LiveReloadHandler(SimpleHTTPRequestHandler):
             )
             return
         path.write_text(text, encoding="utf-8")
-        self.send_json({"version": self.version_of(path), "buildError": run_build()})
+        build_error = run_resume_build() if path == RESUME_SOURCE else run_build()
+        self.send_json({"version": self.version_of(path), "buildError": build_error})
 
     def handle_new_page(self) -> None:
         body = self.read_body(64 * 1024)
