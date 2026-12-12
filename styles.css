@@ -303,8 +303,8 @@ pre {
 /* A shaded red sphere the size of a period, like a Kovaak's target. The "." stays in the text for copy and paste. */
 .aim-dot {
     display: inline-block;
-    width: 0.32em;
-    height: 0.32em;
+    width: 0.48em;
+    height: 0.48em;
     margin-left: 0.06em;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #ffb3a8, #ff3b3b 35%, #a3120c 80%, #5c0905);
