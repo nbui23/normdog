@@ -299,20 +299,20 @@ pre {
     }
 }
 
-/* Homepage: the hidden aim trainer (scripts/aim.js). At the bottom of the page a crosshair and red dots are the only hint. */
-.aim-page, .aim-page body { cursor: crosshair; }
-.aim-page body > * { cursor: auto; }
-.aim-page .aim-dot { cursor: crosshair; }
+/* Homepage: the hidden aim trainer (scripts/aim.js). The red dot after the fps paragraph is the only way in. */
+/* A shaded red sphere the size of a period, like a Kovaak's target. The "." stays in the text for copy and paste. */
 .aim-dot {
-    position: fixed;
-    bottom: -12px;
-    width: 10px;
-    height: 10px;
+    display: inline-block;
+    width: 0.32em;
+    height: 0.32em;
+    margin-left: 0.06em;
     border-radius: 50%;
-    background: #e0352b;
-    animation: aim-float linear forwards;
+    background: radial-gradient(circle at 35% 30%, #ffb3a8, #ff3b3b 35%, #a3120c 80%, #5c0905);
+    color: transparent;
+    overflow: hidden;
+    cursor: crosshair;
 }
-@keyframes aim-float { to { transform: translateY(-70vh); opacity: 0; } }
+.aim-dot:hover { filter: brightness(1.25); }
 .aim-overlay { position: fixed; inset: 0; z-index: 10; background: #16171a; color: #e8e8e8; }
 .aim-overlay canvas { display: block; }
 .aim-close {
