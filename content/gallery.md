@@ -5,7 +5,7 @@ description: Photos from a trip through Vietnam.
 
 # gallery
 
-*i love my friends* · [home](index.html)
+*i love my friends (vietnam 2026)* · [home](index.html)
 
 <div class="filmstrip" tabindex="0" aria-label="photos, scroll sideways">
 <img src="images/gallery/01.jpg" alt="friends on a swing under a vine-covered terrace, a mountain at dusk, and a group above the rooftops of a hill town" width="864" height="1080" loading="lazy">
