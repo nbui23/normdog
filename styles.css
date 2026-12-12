@@ -36,3 +36,18 @@ pre {
 .g-v4 { color: #7c3aed; }
 .g-invite { color: #15683a; }
 .g-silo { color: #8e9297; }
+
+/* Gallery: a sideways strip of photos that snaps one to the center at a time. */
+.filmstrip {
+    display: flex;
+    gap: 1em;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 1em 0;
+}
+.filmstrip img {
+    flex: none;
+    width: min(20em, 80vw);
+    height: auto;
+    scroll-snap-align: center;
+}
