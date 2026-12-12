@@ -40,7 +40,7 @@ function mount() {
     const go = step => strip.scrollBy({ left: step * strip.clientWidth, behavior: 'smooth' });
     const update = () => {
         const n = index() + 1;
-        fileNumber.textContent = `▶ 100-${String(n).padStart(4, '0')}`;
+        fileNumber.textContent = `100-${String(n).padStart(4, '0')}`;
         counter.textContent = `${n}/${count}`;
     };
     strip.addEventListener('scroll', update, { passive: true });
@@ -59,9 +59,9 @@ function mount() {
     const pad = document.createElement('div');
     pad.className = 'cam-pad';
     pad.append(
-        button('cam-pad-left', 'previous photo', '◀', () => go(-1)),
+        button('cam-pad-left', 'previous photo', '', () => go(-1)),
         button('cam-pad-ok', 'first photo', 'OK', () => strip.scrollTo({ left: 0, behavior: 'smooth' })),
-        button('cam-pad-right', 'next photo', '▶', () => go(1)),
+        button('cam-pad-right', 'next photo', '', () => go(1)),
     );
     const buttons = document.createElement('div');
     buttons.className = 'cam-buttons';
