@@ -2,7 +2,6 @@
 title: Norman Bui
 description: Norman Bui, a software developer in Toronto. Books, bouldering, and whatever I'm interested in lately.
 head: index.head.html
-scripts: scripts/main.js
 ---
 
 <!--
@@ -11,11 +10,13 @@ scripts: scripts/main.js
   Anything between these comment markers is hidden from the published page.
 -->
 
+<p class="elsewhere"><a href="mailto:normanbui23@gmail.com">email</a> · <a href="https://www.linkedin.com/in/nbui23/" target="_blank" rel="noopener noreferrer">linkedin</a> · <a href="https://github.com/nbui23" target="_blank" rel="noopener noreferrer">github</a> · <a href="https://www.goodreads.com/user/show/166643433-norman" target="_blank" rel="noopener noreferrer">goodreads</a></p>
+
 # Norman Bui
 
 *Software Developer at Canadian Tire Corporation · Computer Science (Honours), Carleton University*
 
-[Email](mailto:normanbui23@gmail.com) · [LinkedIn](https://www.linkedin.com/in/nbui23/) · [GitHub](https://github.com/nbui23) · [Gallery](gallery.html) · [Goodreads](https://www.goodreads.com/user/show/166643433-norman) · [Resume](resume/swe/Norman_Bui_Resume.pdf)
+<a href="books.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 9h8M8 12h5M9.5 19h2M12.5 19h2"/></svg>Reading log</a> · <a href="gallery.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 7l1.5-2.5h4L15.5 7"/><rect x="2" y="7" width="20" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M18 10h.01"/></svg>Gallery</a> · <a href="resume/swe/Norman_Bui_Resume.pdf" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8V3h8v5"/><rect x="3" y="8" width="18" height="3" rx="1.5"/><path d="M4 11l-2 9h20l-2-9M6.5 14h.01M9.5 14h.01M12.5 14h.01M15.5 14h.01M8 17h8"/></svg>Resume</a>
 
 ---
 
@@ -38,14 +39,6 @@ i've been bouldering on and off for over four years and despite tearing my rotat
 i used to be a massive fps grinder. i completely stepped away after moving to toronto (left my pc back in ottawa), but i spent some time near the top of the ladder: i was either top 1% or 0.1% in [valorant](https://playvalorant.com), [overwatch](https://overwatch.blizzard.com), [cs](https://www.counter-strike.net), and [kovaaks](https://kovaaks.com) (#1 in canada for micro-focused benchmarks when i was grinding). 
 
 i get pretty obsessive about whatever i'm into at the time and usually stick with it for a long time until i get good at it, which is more or less how i got into software too.
-
----
-
-## what i'm reading {#reading}
-
-[Judge my taste in books](https://www.goodreads.com/user/show/166643433-norman)
-
-{{goodreads}}
 
 ---
 
