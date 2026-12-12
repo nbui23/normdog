@@ -12,7 +12,7 @@
     <meta property="og:description" content="Norman Bui, a software developer in Toronto. Books, bouldering, and whatever I&#x27;m interested in lately.">
     <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/jpeg" href="images/logos/baby.jpeg?v=41bb1200">
-    <link rel="stylesheet" href="styles.css?v=604468bc">
+    <link rel="stylesheet" href="styles.css?v=503607d7">
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
@@ -37,6 +37,15 @@
                 "https://github.com/nbui23",
                 "https://www.goodreads.com/user/show/166643433-norman"
             ]
+        }
+    </script>
+    <!-- three.js for the hidden aim trainer (scripts/aim.js). Nothing downloads until a round opens. -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+            }
         }
     </script>
 </head>
@@ -84,6 +93,7 @@
 
 <p><em>Last updated: December 2026</em></p>
 
+<script type="module" src="scripts/aim.js?v=a3b2b59b"></script>
 
 </body>
 

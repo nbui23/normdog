@@ -298,3 +298,41 @@ pre {
         gap: 10px 14px;
     }
 }
+
+/* Homepage: the hidden aim trainer (scripts/aim.js). A crosshair over empty space is the only hint. */
+.aim-page, .aim-page body { cursor: crosshair; }
+.aim-page body > * { cursor: auto; }
+.aim-overlay { position: fixed; inset: 0; z-index: 10; background: #16171a; color: #e8e8e8; }
+.aim-overlay canvas { display: block; }
+.aim-close {
+    position: absolute;
+    top: 0.75em;
+    left: 1em;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #8a8a90;
+    font: italic 15px "Times New Roman", Times, serif;
+    cursor: pointer;
+}
+.aim-close:hover, .aim-close:focus-visible { color: #e8e8e8; }
+.aim-tip {
+    position: absolute;
+    transform: translate(14px, 14px);
+    color: #e8e8e8;
+    font: italic 15px "Times New Roman", Times, serif;
+    text-shadow: 0 1px 4px #000, 0 0 12px #000;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.aim-about {
+    position: absolute;
+    bottom: 0.75em;
+    left: 1em;
+    max-width: 34em;
+    margin: 0;
+    color: #b4b4ba;
+    font: italic 15px/1.4 "Times New Roman", Times, serif;
+    text-shadow: 0 1px 4px #000, 0 0 12px #000;
+    pointer-events: none;
+}
