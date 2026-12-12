@@ -24,6 +24,23 @@ hr { border: 0; border-top: 1px solid #000; margin: 2em 0; }
 
 .meta { font-style: italic; }
 
+/* Homepage: links to accounts elsewhere, tucked into the top-right corner. */
+.elsewhere { position: absolute; top: 0.75em; right: 1em; margin: 0; font-size: 0.85em; color: #666; }
+.elsewhere a, .elsewhere a:visited { color: #666; }
+
+/* Small line icons beside links. */
+.icon {
+    width: 1.1em;
+    height: 1.1em;
+    margin-right: 0.25em;
+    vertical-align: -0.18em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 pre {
     font-family: "Courier New", Courier, monospace;
     font-size: 13px;
@@ -50,4 +67,223 @@ pre {
     width: min(20em, 80vw);
     height: auto;
     scroll-snap-align: center;
+}
+
+/* Reading log: the page inside an Xteink X4 (scripts/x4.js). Sizes are logical px, at the
+   real proportions: a 480x800 screen in a 69x114 mm body. The script zooms the device to fit. */
+.x4-body { max-width: none; margin: 0; padding: 0; }
+.x4-stage { min-height: 100vh; display: grid; place-items: center; }
+.x4 {
+    position: relative;
+    width: 598px;
+    height: 987px;
+    border-radius: 22px;
+    /* Matte plastic: faint grain over a soft top-left light. */
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(165deg, #fefefd, #f2f1ee 45%, #e2e1dd);
+    border: 1px solid #cfcecb;
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.22),
+        0 10px 20px rgba(0, 0, 0, 0.08),
+        0 34px 60px -12px rgba(0, 0, 0, 0.25),
+        inset 0 2px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -5px 10px rgba(0, 0, 0, 0.05);
+}
+/* The seam where the front panel meets the frame. */
+.x4::before { content: ""; position: absolute; inset: 5px; border-radius: 18px; border: 1px solid rgba(0, 0, 0, 0.045); pointer-events: none; }
+.x4-screen {
+    position: absolute;
+    left: 58px;
+    top: 49px;
+    width: 480px;
+    height: 800px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(180deg, #e9e9e4, #e0e0da);
+    color: #1b1b1b;
+    font: 22px/1.45 Georgia, "Times New Roman", serif;
+    text-shadow: 0 0 0.6px rgba(0, 0, 0, 0.35); /* e-ink pixels are never razor sharp */
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12), inset 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+/* Glass glare over the panel. */
+.x4-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(118deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03) 30%, transparent 30.3%);
+    pointer-events: none;
+}
+.x4-flash { background: #151515; }
+.x4-flash > * { visibility: hidden; }
+.x4-page { position: absolute; inset: 0 0 80px; padding: 28px 30px; overflow: hidden; }
+.x4-page > :first-child { margin-top: 0; }
+.x4-page > h1:first-child { margin-top: 2.2em; }
+.x4-page a { color: inherit; }
+.x4-page pre { font-size: 15px; }
+.x4-page #chart-ratings { line-height: 1.2; } /* one row per book at the busiest score */
+.x4-page ul { padding-left: 1.1em; }
+.x4-page #books { font-size: 20px; }
+.x4-page #books li:nth-child(n + 6) { display: none; } /* five long titles fill one screen */
+.x4-status {
+    position: absolute;
+    inset: auto 30px 46px;
+    display: flex;
+    justify-content: space-between;
+    padding-top: 6px;
+    font: 14px/1 Georgia, serif;
+    border-top: 2px solid #151515;
+    border-image: linear-gradient(to right, #151515 var(--progress), #b9b9b4 var(--progress)) 1;
+}
+.x4-hints {
+    position: absolute;
+    inset: auto 0 8px 42px;
+    display: grid;
+    grid-template-columns: 89px 89px 39px 89px 89px;
+    font: 13px/1 Georgia, serif;
+}
+.x4 .x4-hints button { border: 1px solid #151515; border-radius: 4px; padding: 5px 0; margin: 0 3px; font: inherit; color: inherit; }
+.x4-hints button:nth-child(3) { grid-column: 4; }
+.x4-key, .x4-rocker, .x4-power, .x4-edge {
+    position: absolute;
+    display: flex;
+    background: linear-gradient(#fcfcfb, #dcdbd7);
+    border: 1px solid #c6c5c1;
+    box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.18), inset 0 1px 0 #fff;
+}
+.x4-rocker, .x4-power { background: linear-gradient(90deg, #d9d8d4, #f7f7f5 60%, #cfcecb); }
+.x4-edge { background: linear-gradient(90deg, #cfcecb, #f7f7f5 40%, #d9d8d4); }
+.x4-key { top: 950px; width: 178px; height: 14px; border-radius: 7px; }
+.x4-key-left { left: 101px; }
+.x4-key-right { left: 318px; }
+.x4-rocker { right: -5px; top: 217px; width: 5px; height: 113px; border-radius: 0 3px 3px 0; flex-direction: column; }
+.x4-power { right: -5px; top: 79px; width: 5px; height: 69px; border-radius: 0 3px 3px 0; }
+.x4-edge { left: -5px; top: 217px; width: 5px; height: 93px; border-radius: 3px 0 0 3px; }
+.x4 button { position: relative; flex: 1; padding: 0; border: 0; background: none; cursor: pointer; }
+.x4 button:active { background: rgba(0, 0, 0, 0.12); }
+.x4 button:focus-visible { outline: 2px solid #00e; }
+.x4-key button::after { content: ""; position: absolute; inset: -22px 0 -12px; }
+.x4-rocker button::after { content: ""; position: absolute; inset: 0 -14px 0 -10px; }
+/* Phones: the screen fills the width and only the chin with its keys stays. */
+@media (max-width: 600px) {
+    .x4 { width: 480px; height: 938px; border: 0; border-radius: 0 0 22px 22px; }
+    .x4-screen { left: 0; top: 0; }
+    .x4-key { top: 901px; }
+    .x4-key-left { left: 43px; }
+    .x4-key-right { left: 260px; }
+    .x4-rocker, .x4-power, .x4-edge { display: none; }
+}
+
+/* Gallery: the photo strip on the back of an old silver compact camera (scripts/camera.js).
+   A landscape window holds it level; a portrait window holds it sideways, so the screen turns
+   3:4, the controls move below it and the top-plate buttons move to the right edge. */
+.camera {
+    position: relative;
+    left: 50%;
+    translate: -50%;
+    width: min(900px, calc(100vw - 2em));
+    display: grid;
+    grid-template-columns: 1fr 150px;
+    align-items: center;
+    gap: 26px;
+    margin-top: 2.2em;
+    padding: 24px 22px 24px 26px;
+    box-sizing: border-box;
+    border-radius: 22px;
+    border: 1px solid #8e9196;
+    background: linear-gradient(180deg, #f1f2f3, #c9ccd0 45%, #b3b6ba);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22), inset 0 2px 0 rgba(255, 255, 255, 0.9), inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+}
+.cam-top { position: absolute; top: -11px; right: 56px; display: flex; align-items: flex-end; gap: 22px; }
+.cam-top > * { border: 1px solid #8e9196; border-bottom: 0; background: linear-gradient(#f5f6f7, #b9bcc0); }
+.cam-dial { width: 64px; height: 9px; border-radius: 4px 4px 0 0; background: repeating-linear-gradient(90deg, #9da0a4 0 2px, #e6e7e9 2px 5px); }
+.cam-power { width: 24px; height: 6px; border-radius: 3px 3px 0 0; }
+.cam-shutter { width: 46px; height: 11px; padding: 0; border-radius: 10px 10px 0 0; cursor: pointer; }
+.cam-shutter:active { translate: 0 3px; }
+.cam-lcd {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #000;
+    border: 12px solid #1d1e20;
+    border-radius: 8px;
+    box-shadow: 0 0 0 1px #7d8085;
+}
+.cam-lcd .filmstrip { height: 100%; padding: 0; gap: 0; }
+.cam-lcd .filmstrip img { width: 100%; height: 100%; object-fit: contain; }
+.cam-osd {
+    position: absolute;
+    color: #fff;
+    font: 13px/1 "Courier New", monospace;
+    text-shadow: 0 0 3px #000;
+    pointer-events: none;
+}
+.cam-osd-off .cam-osd { display: none; }
+.cam-osd-top { top: 10px; left: 12px; }
+.cam-osd-bottom { bottom: 10px; right: 12px; }
+.cam-controls {
+    display: grid;
+    grid-template-areas: "head" "zoom" "pad" "buttons" "speaker" "grip";
+    justify-items: center;
+    gap: 16px;
+}
+.cam-head { grid-area: head; display: flex; align-items: center; gap: 12px; }
+.cam-viewfinder {
+    width: 46px;
+    height: 32px;
+    border-radius: 6px;
+    background: radial-gradient(circle at 35% 35%, #5a6470, #101317 60%);
+    border: 3px solid #2a2c2f;
+}
+.cam-led { width: 7px; height: 7px; border-radius: 50%; background: #5ee36a; box-shadow: 0 0 6px #5ee36a; }
+.cam-zoom {
+    grid-area: zoom;
+    display: flex;
+    gap: 26px;
+    padding: 5px 12px;
+    border-radius: 12px;
+    background: linear-gradient(#5b5e63, #2e3033);
+    color: #e8e8e8;
+    font: bold 11px/1 Arial, sans-serif;
+}
+.cam-pad {
+    grid-area: pad;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    border: 1px solid #7d8085;
+    background: radial-gradient(circle, #f4f5f6 30%, #c3c6ca 70%, #a7aaae);
+    box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.8), 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+.cam-buttons { grid-area: buttons; display: flex; gap: 10px; }
+.camera button { cursor: pointer; color: #2b2c2e; font: bold 10px/1 Arial, sans-serif; letter-spacing: 1px; }
+.cam-pad button { height: 100%; padding: 0; border: 0; background: none; }
+.cam-pad .cam-pad-ok { width: 40px; height: 40px; border: 1px solid #8e9196; border-radius: 50%; background: linear-gradient(#fafafa, #c9ccd0); }
+.cam-btn { padding: 6px 10px; border: 1px solid #7d8085; border-radius: 12px; background: linear-gradient(#fafafa, #c4c7cb); }
+.cam-speaker { grid-area: speaker; width: 42px; height: 14px; background: radial-gradient(circle, #55585c 1.3px, transparent 1.8px) 0 0 / 6px 6px; }
+.cam-grip { grid-area: grip; width: 60px; height: 10px; background: repeating-linear-gradient(90deg, #8e9196 0 2px, transparent 2px 6px); }
+.camera button:active { filter: brightness(0.85); }
+.camera button:focus-visible { outline: 2px solid #00e; }
+@media (orientation: landscape) {
+    /* Keep the whole camera in view: the 4:3 screen is the camera's width less about 224px. */
+    .camera { width: min(900px, calc(100vw - 2em), calc((100vh - 9em - 48px) * 1.33 + 224px)); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+    .cam-zoom, .cam-speaker, .cam-grip { display: none; }
+    .cam-controls { gap: 10px; }
+}
+@media (orientation: portrait) {
+    .camera { grid-template-columns: 1fr; gap: 18px; padding: 22px 22px 20px; }
+    .cam-top { top: 56px; right: -11px; flex-direction: column; align-items: flex-start; }
+    .cam-top > * { border: 1px solid #8e9196; border-left: 0; background: linear-gradient(90deg, #b9bcc0, #f5f6f7); }
+    .cam-dial { width: 9px; height: 64px; border-radius: 0 4px 4px 0; background: repeating-linear-gradient(180deg, #9da0a4 0 2px, #e6e7e9 2px 5px); }
+    .cam-power { width: 6px; height: 24px; border-radius: 0 3px 3px 0; }
+    .cam-shutter { width: 11px; height: 46px; border-radius: 0 10px 10px 0; }
+    .cam-shutter:active { translate: -3px 0; }
+    .cam-lcd { aspect-ratio: 3 / 4; }
+    .cam-controls {
+        grid-template-areas: "head pad zoom" "buttons pad speaker" "grip pad .";
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 10px 14px;
+    }
 }

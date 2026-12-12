@@ -1,6 +1,7 @@
 ---
 title: gallery · Norman Bui
 description: Photos from a trip through Vietnam.
+scripts: scripts/camera.js
 ---
 
 # gallery

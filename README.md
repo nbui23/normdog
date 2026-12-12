@@ -33,6 +33,18 @@ python3 scripts/build.py
 Commit the `.md` files and the generated `.html` together. `python3 scripts/verify_site.py`
 fails if they are out of sync.
 
+## Reading log data
+
+`books.html` shows each `---` section of `content/books.md` as one screen of an e-reader
+(`scripts/x4.js`). The history charts come from `data/books.json`. To refresh it, export your
+library from Goodreads (My Books, then Import and export, then Export Library) and run:
+
+```bash
+python3 scripts/import_goodreads.py ~/Downloads/goodreads_library_export.csv
+```
+
+The script keeps only the columns the charts use, so reviews and notes stay out of the repo.
+
 ## Local dev server
 
 Use the repo-local live-reload server:

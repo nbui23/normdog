@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { chartText } from './main.js';
+import { chartText, dotPlotText } from './main.js';
 
 const chart = chartText('Ratings given', [
     { label: '5 star', value: 4 },
@@ -23,5 +23,15 @@ assert.equal(padded[2].indexOf('#'), padded[3].indexOf('#'));
 
 // A single zero row must not divide by zero or emit a bar.
 assert.equal(chartText('t', [{ label: 'x', value: 0 }]).split('\n')[2], `x${' '.repeat(28)}0`);
+
+// Dot plot: decimals land in their own quarter-star column, stacked from the axis up.
+const dots = dotPlotText('t', [1, 3, 3, 4.25], { min: 1, max: 5, step: 0.25 }).split('\n');
+assert.deepEqual(dots.slice(2), [
+    '                o',
+    'o               o         o',
+    '-'.repeat(33),
+    '1       2       3       4       5',
+    '              ^ avg 2.8'
+]);
 
 console.log('chart tests OK');

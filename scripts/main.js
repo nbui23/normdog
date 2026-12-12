@@ -47,6 +47,26 @@ export function chartText(title, rows) {
     return `${title}\n\n${body}`;
 }
 
+/** A text dot plot: one `o` per value, stacked over a number line in `step`s from `min` to `max`. */
+export function dotPlotText(title, values, { min = 1, max = 5, step = 0.25 } = {}) {
+    const counts = Array(Math.round((max - min) / step) + 1).fill(0);
+    for (const value of values) counts[Math.round((value - min) / step)]++;
+    const column = value => Math.round((value - min) / step) * 2;
+    const rows = [];
+    for (let level = Math.max(...counts); level >= 1; level--) {
+        rows.push(counts.map(count => (count >= level ? 'o' : ' ')).join(' ').trimEnd());
+    }
+    const labels = Array(counts.length * 2 - 1).fill(' ');
+    for (let tick = min; tick <= max; tick++) labels[column(tick)] = String(tick);
+    const mean = values.reduce((total, value) => total + value, 0) / values.length;
+    return [
+        title, '', ...rows,
+        '-'.repeat(counts.length * 2 - 1),
+        labels.join('').trimEnd(),
+        `${' '.repeat(column(mean))}^ avg ${mean.toFixed(1)}`
+    ].join('\n');
+}
+
 function barChart(title, rows) {
     const chart = document.createElement('pre');
     chart.textContent = chartText(title, rows);
@@ -68,7 +88,7 @@ async function loadBooks() {
     const statsElement = document.getElementById('reading-stats');
     const chartsElement = document.getElementById('reading-charts');
     const list = document.getElementById('books');
-    if (!statsElement || !chartsElement || !list) return;
+    if (!statsElement || !list) return;
 
     statsElement.textContent = 'Loading reading data\u2026';
 
@@ -81,7 +101,7 @@ async function loadBooks() {
         if (rated.length) {
             const average = (rated.reduce((total, book) => total + book.rating, 0) / rated.length).toFixed(1);
             statsElement.textContent = `avg. rating ${average}/5 over the last ${rated.length} rated reads`;
-            chartsElement.replaceChildren(barChart(`Ratings given, last ${rated.length} rated reads`,
+            chartsElement?.replaceChildren(barChart(`Ratings given, last ${rated.length} rated reads`,
                 [5, 4, 3, 2, 1].map(stars => ({
                     label: `${stars} star`,
                     value: rated.filter(book => book.rating === stars).length
@@ -99,4 +119,72 @@ async function loadBooks() {
     }
 }
 
-if (typeof document !== 'undefined') loadBooks();
+function tally(values) {
+    const counts = new Map();
+    for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
+    return [...counts].map(([label, value]) => ({ label: String(label), value }));
+}
+
+function fillChart(id, title, rows) {
+    const element = document.getElementById(id);
+    if (element) element.textContent = chartText(title, rows);
+}
+
+function fillList(id, lines) {
+    document.getElementById(id)?.replaceChildren(...lines.map(line => {
+        const item = document.createElement('li');
+        item.textContent = line;
+        return item;
+    }));
+}
+
+/** The reading log's history pages, from data/books.json (made by scripts/import_goodreads.py). */
+async function loadStats() {
+    const summary = document.getElementById('stats-summary');
+    if (!summary) return;
+    try {
+        const books = await (await fetch('data/books.json')).json();
+        const read = books.filter(book => book.shelf === 'read');
+        const year = Math.max(...read.map(book => Number(book.read?.slice(0, 4)) || 0));
+        const thisYear = read.filter(book => book.read?.startsWith(String(year)));
+        const byLength = read.filter(book => book.pages).sort((a, b) => b.pages - a.pages);
+        const pages = byLength.reduce((total, book) => total + book.pages, 0);
+        const rated = read.filter(book => book.rating > 0);
+        const average = rated.reduce((total, book) => total + book.rating, 0) / rated.length;
+        const shelf = name => books.filter(book => book.shelf === name);
+
+        fillList('stats-summary', [
+            `${thisYear.length} books finished in ${year}, ${read.length} all time`,
+            `${pages.toLocaleString()} pages read`,
+            `avg. rating ${average.toFixed(1)}/5`,
+            `longest: ${byLength[0].title} (${byLength[0].pages} pages)`,
+            `shortest: ${byLength.at(-1).title} (${byLength.at(-1).pages} pages)`,
+            `${shelf('currently-reading').length} on the go, ${shelf('to-read').length} in the to-read pile`
+        ]);
+
+        const lastMonth = Math.max(...thisYear.map(book => Number(book.read.slice(5, 7))));
+        fillChart('chart-months', `books finished per month, ${year}`,
+            Array.from({ length: lastMonth }, (_, i) => ({
+                label: new Date(year, i).toLocaleString('en', { month: 'short' }).toLowerCase(),
+                value: thisYear.filter(book => Number(book.read.slice(5, 7)) === i + 1).length
+            })));
+        const ratingsChart = document.getElementById('chart-ratings');
+        if (ratingsChart) {
+            ratingsChart.textContent = dotPlotText(`stars given, one o per book (${rated.length})`, rated.map(book => book.rating));
+        }
+        fillChart('chart-decades', 'when the books came out',
+            tally(read.filter(book => book.year).map(book => `${Math.floor(book.year / 10) * 10}s`))
+                .sort((a, b) => a.label.localeCompare(b.label)));
+        fillChart('chart-authors', 'most-read authors',
+            tally(read.map(book => book.author)).sort((a, b) => b.value - a.value).slice(0, 6));
+        fillList('currently-reading', shelf('currently-reading').map(book => `${book.title} by ${book.author}`));
+    } catch (error) {
+        console.error('Failed to load data/books.json:', error);
+        summary.textContent = 'Could not load reading data right now.';
+    }
+}
+
+if (typeof document !== 'undefined') {
+    loadBooks();
+    loadStats();
+}
