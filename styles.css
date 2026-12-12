@@ -299,9 +299,20 @@ pre {
     }
 }
 
-/* Homepage: the hidden aim trainer (scripts/aim.js). A crosshair over empty space is the only hint. */
+/* Homepage: the hidden aim trainer (scripts/aim.js). At the bottom of the page a crosshair and red dots are the only hint. */
 .aim-page, .aim-page body { cursor: crosshair; }
 .aim-page body > * { cursor: auto; }
+.aim-page .aim-dot { cursor: crosshair; }
+.aim-dot {
+    position: fixed;
+    bottom: -12px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e0352b;
+    animation: aim-float linear forwards;
+}
+@keyframes aim-float { to { transform: translateY(-70vh); opacity: 0; } }
 .aim-overlay { position: fixed; inset: 0; z-index: 10; background: #16171a; color: #e8e8e8; }
 .aim-overlay canvas { display: block; }
 .aim-close {

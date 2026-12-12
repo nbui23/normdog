@@ -1,4 +1,4 @@
-// A hidden aim trainer on the homepage. Click empty space (where the cursor is a crosshair) to
+// A hidden aim trainer on the homepage. Scroll to the very bottom and hit one of the red dots to
 // open a three.js desk: a Neo65 keyboard, a Hitscan Hyperlight on an Artisan Raiden pad, and a
 // monitor on an arm. The monitor runs a micro version of the Kovaak's scenario 1wall6targets TE:
 // six small targets on a small wall, and each hit spawns a new one, for 60 seconds. The round
@@ -852,9 +852,21 @@ async function open() {
 }
 
 if (typeof document !== 'undefined' && matchMedia('(pointer: fine)').matches && 'requestPointerLock' in Element.prototype) {
-    document.documentElement.classList.add('aim-page');
-    document.addEventListener('click', event => {
-        const empty = event.target === document.documentElement || event.target === document.body;
-        if (empty && getSelection().isCollapsed && !document.querySelector('.aim-overlay')) open();
-    });
+    // At the very bottom of the page the cursor turns into a crosshair and red dots float up.
+    // Hitting one opens the desk.
+    setInterval(() => {
+        const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+        document.documentElement.classList.toggle('aim-page', atBottom);
+        if (!atBottom || document.querySelector('.aim-overlay')) return;
+        const dot = document.createElement('div');
+        dot.className = 'aim-dot';
+        dot.style.left = `${5 + Math.random() * 90}vw`;
+        dot.style.animationDuration = `${3 + Math.random() * 3}s`;
+        dot.addEventListener('animationend', () => dot.remove());
+        dot.addEventListener('mousedown', () => {
+            document.querySelectorAll('.aim-dot').forEach(d => d.remove());
+            open();
+        });
+        document.body.append(dot);
+    }, 500);
 }
