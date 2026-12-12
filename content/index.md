@@ -2,6 +2,7 @@
 title: Norman Bui
 description: Norman Bui, a software developer in Toronto. Books, bouldering, and whatever I'm interested in lately.
 head: index.head.html
+scripts: scripts/aim.js
 ---
 
 <!--
