@@ -313,6 +313,14 @@ pre {
     cursor: crosshair;
 }
 .aim-dot:hover { filter: brightness(1.25); }
+/* A ring pings out of the dot every few seconds, only where the trainer can open. */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .aim-dot { animation: aim-ping 2.5s ease-out infinite; }
+}
+@keyframes aim-ping {
+    from { box-shadow: 0 0 0 0 rgb(255 59 59 / 0.6); }
+    60%, to { box-shadow: 0 0 0 0.6em rgb(255 59 59 / 0); }
+}
 .aim-overlay { position: fixed; inset: 0; z-index: 10; background: #16171a; color: #e8e8e8; }
 .aim-overlay canvas { display: block; }
 .aim-close {

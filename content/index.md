@@ -37,7 +37,7 @@ since moving to toronto (from ottawa) i've also been hitting a lot of places off
 
 i've been bouldering on and off for over four years and despite tearing my rotator cuff, a subluxed shoulder, and perpetually tweaky finger tendons, i keep coming back to just do <span class="g-v4">v4</span>. my current home gym is [boulderz toronto](https://share.google/6Z52KXdTR942OGavQ) but i'll always love going to [altitude kanata](https://share.google/2vyUzrhBG4iMXXwHT) and [klimat 2](https://share.google/mT5EIayGmoJBYYcO0).
 
-i used to be a massive fps grinder. i completely stepped away after moving to toronto (left my pc back in ottawa), but i spent some time near the top of the ladder: i was either top 1% or 0.1% in [valorant](https://playvalorant.com), [overwatch](https://overwatch.blizzard.com), [cs](https://www.counter-strike.net), and [kovaaks](https://kovaaks.com) (#1 in canada for micro-focused benchmarks when i was grinding)<span class="aim-dot">.</span> 
+i used to be a massive fps grinder. i completely stepped away after moving to toronto (left my pc back in ottawa), but i spent some time near the top of the ladder: i was either top 1% or 0.1% in [valorant](https://playvalorant.com), [overwatch](https://overwatch.blizzard.com), [cs](https://www.counter-strike.net), and [kovaaks](https://kovaaks.com) (#1 in canada for micro-focused benchmarks when i was grinding)<span class="aim-dot" title="warm up?">.</span> 
 
 i get pretty obsessive about whatever i'm into at the time and usually stick with it for a long time until i get good at it, which is more or less how i got into software too.
 
