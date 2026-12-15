@@ -2,6 +2,7 @@
 title: reading log · Norman Bui
 description: What Norman Bui has been reading, page by page on an e-reader.
 scripts: scripts/main.js, scripts/x4.js
+head: books.head.html
 ---
 
 # reading log

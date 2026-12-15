@@ -45,12 +45,10 @@ i get pretty obsessive about whatever i'm into at the time and usually stick wit
 
 ## work {#work}
 
-10 software teams across retail, games, design software, health, geospatial, and the public sector. Email me or message me on [LinkedIn](https://www.linkedin.com/in/nbui23/) if you want to ask me anything about this.
+10 software teams across retail, games, design software, health, geospatial, and the public sector. email me or message me on [linkedin](https://www.linkedin.com/in/nbui23/) if you want to ask me anything about this. the latest three:
 
-the latest three:
+- canadian tire corporation, software developer, jul 2026–present
+- electronic arts, software developer intern, may–aug 2025
+- autodesk, software developer intern, jan–apr 2025
 
-- Canadian Tire Corporation, Software Developer, Jul 2026–present: built an AI agent that writes and maintains a codebase's documentation in 13 languages
-- Electronic Arts, Software Developer Intern, May–Aug 2025: raised the CI/CD load-test pass rate from 35% to 100% and helped build an LLM-driven playtesting system
-- Autodesk, Software Developer Intern, Jan–Apr 2025: built TypeScript and Java validation and repair services for Fusion manufacturing data, with a repair step 8x faster
-
-*Last updated: December 2026*
+*last updated: december 2026*
