@@ -852,6 +852,15 @@ async function open() {
 }
 
 if (typeof document !== 'undefined' && matchMedia('(pointer: fine)').matches && 'requestPointerLock' in Element.prototype) {
-    // The red dot that ends the fps paragraph opens the desk.
+    // The red dot that ends the fps paragraph opens the desk, and so does a Desk link added after Food.
     document.querySelector('.aim-dot')?.addEventListener('click', open);
+    const food = document.querySelector('.nav-link[popovertarget="receipt"]');
+    if (food) {
+        const desk = document.createElement('button');
+        desk.type = 'button';
+        desk.className = 'receipt-open nav-link';
+        desk.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="12" rx="1.5"/><path d="M9 21h6M12 15v6"/></svg>Desk';
+        desk.addEventListener('click', open);
+        food.after(' · ', desk);
+    }
 }

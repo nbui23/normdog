@@ -3,11 +3,11 @@
 
 body {
     font-family: "Times New Roman", Times, serif;
-    font-size: 16px;
-    line-height: 1.5;
+    font-size: 17px;
+    line-height: 1.55;
     color: #000;
     background: #fff;
-    max-width: 44em;
+    max-width: 38em;
     margin: 2em auto;
     padding: 0 1em;
 }
@@ -16,7 +16,7 @@ h1 { font-size: 1.8em; margin: 0 0 0.2em; }
 h2 { font-size: 1.35em; margin: 1.8em 0 0.4em; }
 h3 { font-size: 1.05em; margin: 1.2em 0 0.2em; }
 
-p { margin: 0.5em 0; }
+p { margin: 0.9em 0; }
 ul { margin: 0.5em 0; padding-left: 1.6em; }
 li { margin: 0.2em 0; }
 
@@ -24,6 +24,14 @@ li { margin: 0.2em 0; }
 
 a { color: #00e; }
 a:visited { color: #551a8b; }
+
+/* Homepage: a grey word in the left margin beside each about paragraph, a quiet subheading that
+   leaves the "my name is norman and ..." sentence whole. Narrow screens put it above the paragraph. */
+.margin-note { display: block; color: #888; font-size: 0.85em; font-style: italic; }
+@media (min-width: 62em) {
+    p:has(> .margin-note) { position: relative; }
+    .margin-note { position: absolute; right: calc(100% + 1.5em); top: 0.15em; }
+}
 
 hr { border: 0; border-top: 1px solid #000; margin: 2em 0; }
 
