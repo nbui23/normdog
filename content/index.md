@@ -33,7 +33,23 @@ scripts: scripts/aim.js
 
 lately i'm trying to distance myself from doomscrolling, so i've gotten back into reading a lot more. i'm mostly reading with my [xteink x4](https://www.xteink.com/products/xteink-x4-classic-pocket-ereader) (and running [crosspoint](https://crosspointreader.com)), using [elevenreader](https://elevenreader.io) to listen, or using [tachimanga](https://tachimanga.app). my favourites so far have been murakami's [hard-boiled wonderland and the end of the world](https://www.goodreads.com/book/show/10374.Hard_Boiled_Wonderland_and_the_End_of_the_World) and sanderson's [mistborn](https://www.goodreads.com/book/show/68428.Mistborn). i've also been reading villainess manhwa for years and my latest interest is [shadow slave](https://www.goodreads.com/book/show/61859147-shadow-slave) (800+ chapters in 2 wks ;-;)
 
-since moving to toronto (from ottawa) i've also been hitting a lot of places off my beli list. my favourite bites have been [bà nội](https://share.google/wd833O9AwHAhMEp1v)'s butter tart and the crab fried rice from [the lunch lady of saigon](https://share.google/YnJMEjCBVCJsVc1E1) but i'm always open to suggestions :)
+since moving to toronto (from ottawa) i've also been hitting a lot of places off my <button class="receipt-open" popovertarget="receipt">beli list</button>. my favourite bites have been [bà nội](https://share.google/wd833O9AwHAhMEp1v)'s butter tart and the crab fried rice from [the lunch lady of saigon](https://share.google/YnJMEjCBVCJsVc1E1) but i'm always open to suggestions :)
+
+<div popover id="receipt" class="receipt">
+<p class="receipt-head">norman's favourites</p>
+<hr>
+<p><span>thirteen water</span><span>manhattan</span></p>
+<p><span>bà nội</span><span>toronto</span></p>
+<p><span>blue willow</span><span>manhattan</span></p>
+<p><span>niigata katsudon tarekatsu</span><span>kyoto</span></p>
+<p><span>l'industrie pizzeria</span><span>williamsburg</span></p>
+<p><span>bánh xèo bà dưỡng</span><span>đà nẵng</span></p>
+<p><span>lunch lady of saigon</span><span>toronto</span></p>
+<hr>
+<p><span>items</span><span>7</span></p>
+<p><span>order</span><span>no particular</span></p>
+<p class="receipt-head">thank you, come again</p>
+</div>
 
 i've been bouldering on and off for over four years and despite tearing my rotator cuff, a subluxed shoulder, and perpetually tweaky finger tendons, i keep coming back to just do <span class="g-v4">v4</span>. my current home gym is [boulderz toronto](https://share.google/6Z52KXdTR942OGavQ) but i'll always love going to [altitude kanata](https://share.google/2vyUzrhBG4iMXXwHT) and [klimat 2](https://share.google/mT5EIayGmoJBYYcO0).
 

@@ -360,3 +360,35 @@ pre {
     text-shadow: 0 1px 4px #000, 0 0 12px #000;
     pointer-events: none;
 }
+
+/* Homepage: "beli list" opens a till receipt of favourite restaurants (a native popover, no script). */
+.receipt-open {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #00e;
+    font: inherit;
+    text-decoration: underline dotted;
+    cursor: pointer;
+}
+.receipt {
+    width: min(22em, calc(100vw - 2em));
+    padding: 1.4em 1.2em 2em;
+    border: 0;
+    background: #fbfaf6;
+    color: #222;
+    font: 14px/1.5 "Courier New", Courier, monospace;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    /* Torn bottom edge. */
+    mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%;
+}
+.receipt::backdrop { background: rgb(0 0 0 / 0.2); }
+.receipt p { display: flex; justify-content: space-between; gap: 1em; margin: 0.15em 0; }
+.receipt span:last-child { text-align: right; }
+.receipt .receipt-head { justify-content: center; }
+.receipt hr { border-top: 1px dashed #222; margin: 0.8em 0; }
+/* It feeds out of the printer top first. */
+@media (prefers-reduced-motion: no-preference) {
+    .receipt:popover-open { animation: receipt-print 0.7s steps(14); }
+}
+@keyframes receipt-print { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
