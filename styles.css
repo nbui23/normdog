@@ -371,6 +371,7 @@ pre {
     text-decoration: underline dotted;
     cursor: pointer;
 }
+.receipt-open.nav-link { text-decoration: underline; } /* the Food link beside Reading log and Gallery */
 .receipt {
     width: min(22em, calc(100vw - 2em));
     padding: 1.4em 1.2em 2em;
