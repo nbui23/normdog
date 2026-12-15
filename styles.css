@@ -392,3 +392,4 @@ pre {
     .receipt:popover-open { animation: receipt-print 0.7s steps(14); }
 }
 @keyframes receipt-print { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+.receipt a, .receipt a:visited { color: inherit; }

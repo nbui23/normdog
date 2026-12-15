@@ -11,7 +11,7 @@ scripts: scripts/aim.js
   Anything between these comment markers is hidden from the published page.
 -->
 
-<p class="elsewhere"><a href="mailto:normanbui23@gmail.com">email</a> · <a href="https://www.linkedin.com/in/nbui23/" target="_blank" rel="noopener noreferrer">linkedin</a> · <a href="https://github.com/nbui23" target="_blank" rel="noopener noreferrer">github</a> · <a href="https://www.goodreads.com/user/show/166643433-norman" target="_blank" rel="noopener noreferrer">goodreads</a></p>
+<p class="elsewhere"><a href="mailto:normanbui23@gmail.com">email</a> · <a href="https://www.linkedin.com/in/nbui23/" target="_blank" rel="noopener noreferrer">linkedin</a> · <a href="https://github.com/nbui23" target="_blank" rel="noopener noreferrer">github</a> · <a href="https://beliapp.co/app/normdog" target="_blank" rel="noopener noreferrer">beli</a> · <a href="https://www.goodreads.com/user/show/166643433-norman" target="_blank" rel="noopener noreferrer">goodreads</a></p>
 
 # Norman Bui
 
@@ -49,6 +49,7 @@ since moving to toronto (from ottawa) i've also been hitting a lot of places off
 <p><span>items</span><span>7</span></p>
 <p><span>order</span><span>no particular</span></p>
 <p class="receipt-head">thank you, come again</p>
+<p class="receipt-head"><a href="https://beliapp.co/app/normdog" target="_blank" rel="noopener noreferrer">beliapp.co/app/normdog</a></p>
 </div>
 
 i've been bouldering on and off for over four years and despite tearing my rotator cuff, a subluxed shoulder, and perpetually tweaky finger tendons, i keep coming back to just do <span class="g-v4">v4</span>. my current home gym is [boulderz toronto](https://share.google/6Z52KXdTR942OGavQ) but i'll always love going to [altitude kanata](https://share.google/2vyUzrhBG4iMXXwHT) and [klimat 2](https://share.google/mT5EIayGmoJBYYcO0).
