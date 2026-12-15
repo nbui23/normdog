@@ -55,7 +55,28 @@ pre {
 }
 
 /* Game names in their own brand hues, darkened to stay readable on white. */
-.g-v4 { color: #7c3aed; }
+.g-v4 { color: #7c3aed; position: relative; isolation: isolate; }
+/* Hovering the v4 X-tapes it, like a tweaky finger pulley: two strips of woven tape behind the word. */
+.g-v4::before, .g-v4::after {
+    content: "";
+    position: absolute;
+    inset: 22% -0.12em 20%;
+    z-index: -1;
+    background:
+        repeating-linear-gradient(90deg, rgb(0 0 0 / 0.035) 0 0.5px, transparent 0.5px 1.5px),
+        linear-gradient(#fbf9f3, #ebe6d8);
+    border-radius: 1px;
+    box-shadow: 0 0.5px 1.5px rgb(0 0 0 / 0.3);
+    rotate: 20deg;
+    scale: 0 1;
+    pointer-events: none;
+}
+.g-v4::after { rotate: -20deg; }
+.g-v4:hover::before, .g-v4:hover::after { scale: 1; }
+@media (prefers-reduced-motion: no-preference) {
+    .g-v4::before { transition: scale 0.25s ease-out; }
+    .g-v4::after { transition: scale 0.25s ease-out 0.15s; }
+}
 .g-invite { color: #15683a; }
 .g-silo { color: #8e9297; }
 
@@ -430,3 +451,4 @@ pre {
 }
 @keyframes plate-up { from { translate: 0 100%; } }
 .receipt a, .receipt a:visited { color: inherit; }
+

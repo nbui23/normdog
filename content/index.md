@@ -39,13 +39,13 @@ since moving to toronto (from ottawa) i've also been hitting a lot of places off
 <div class="receipt">
 <p class="receipt-head">norman's favourites</p>
 <hr>
-<p data-place="thirteen-water" tabindex="0"><span>thirteen water</span><span>manhattan</span></p>
-<p data-place="ba-noi" tabindex="0"><span>bà nội</span><span>toronto</span></p>
-<p data-place="blue-willow" tabindex="0"><span>blue willow</span><span>manhattan</span></p>
-<p data-place="tarekatsu" tabindex="0"><span>niigata katsudon tarekatsu</span><span>kyoto</span></p>
-<p data-place="lindustrie" tabindex="0"><span>l'industrie pizzeria</span><span>williamsburg</span></p>
-<p data-place="banh-xeo" tabindex="0"><span>bánh xèo bà dưỡng</span><span>đà nẵng</span></p>
-<p data-place="lunch-lady" tabindex="0"><span>lunch lady of saigon</span><span>toronto</span></p>
+<p data-place="thirteen-water" tabindex="0"><span>thirteen water</span><span><a href="https://www.google.com/maps/search/?api=1&amp;query=Thirteen%20Water%2C%20New%20York%2C%20NY" target="_blank" rel="noopener noreferrer" title="open in google maps">manhattan</a></span></p>
+<p data-place="ba-noi" tabindex="0"><span>bà nội</span><span><a href="https://share.google/wd833O9AwHAhMEp1v" target="_blank" rel="noopener noreferrer" title="open in google maps">toronto</a></span></p>
+<p data-place="blue-willow" tabindex="0"><span>blue willow</span><span><a href="https://www.google.com/maps/search/?api=1&amp;query=Blue%20Willow%2C%20New%20York%2C%20NY" target="_blank" rel="noopener noreferrer" title="open in google maps">manhattan</a></span></p>
+<p data-place="tarekatsu" tabindex="0"><span>niigata katsudon tarekatsu</span><span><a href="https://www.google.com/maps/search/?api=1&amp;query=Niigata%20Katsudon%20Tarekatsu%2C%20Kyoto" target="_blank" rel="noopener noreferrer" title="open in google maps">kyoto</a></span></p>
+<p data-place="lindustrie" tabindex="0"><span>l'industrie pizzeria</span><span><a href="https://www.google.com/maps/search/?api=1&amp;query=L%27industrie%20Pizzeria%2C%20Williamsburg%2C%20Brooklyn" target="_blank" rel="noopener noreferrer" title="open in google maps">williamsburg</a></span></p>
+<p data-place="banh-xeo" tabindex="0"><span>bánh xèo bà dưỡng</span><span><a href="https://www.google.com/maps/search/?api=1&amp;query=B%C3%A1nh%20X%C3%A8o%20B%C3%A0%20D%C6%B0%E1%BB%A1ng%2C%20H%E1%BA%A3i%20Ch%C3%A2u%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng" target="_blank" rel="noopener noreferrer" title="open in google maps">đà nẵng</a></span></p>
+<p data-place="lunch-lady" tabindex="0"><span>lunch lady of saigon</span><span><a href="https://share.google/YnJMEjCBVCJsVc1E1" target="_blank" rel="noopener noreferrer" title="open in google maps">toronto</a></span></p>
 <hr>
 <p><span>items</span><span>7</span></p>
 <p><span>order</span><span>no particular</span></p>
@@ -67,6 +67,8 @@ since moving to toronto (from ottawa) i've also been hitting a lot of places off
 <img data-place="lindustrie" src="images/food/lindustrie-2.jpg" alt="a whole pizza with burrata and basil on a wooden table" width="600" height="800" loading="lazy" hidden>
 <img data-place="banh-xeo" src="images/food/banh-xeo-1.jpg" alt="a plate of crispy yellow bánh xèo with dipping sauce, chilies and cucumber" width="600" height="800" loading="lazy" hidden>
 <img data-place="banh-xeo" src="images/food/banh-xeo-2.jpg" alt="grilled pork wrapped in charred leaves on a blue fish plate, with rice paper and green mango" width="600" height="800" loading="lazy" hidden>
+<img data-place="banh-xeo" src="images/food/banh-xeo-3.jpg" alt="a rice paper roll of bánh xèo, herbs and cucumber, held up over the table" width="600" height="800" loading="lazy" hidden>
+<img data-place="banh-xeo" src="images/food/banh-xeo-4.jpg" alt="a fluffy grey cat lying against a pillar under the tables" width="600" height="800" loading="lazy" hidden>
 <img data-place="lunch-lady" src="images/food/lunch-lady-1.jpg" alt="sliced duck with crispy noodles, a crispy pancake with herbs, and fried tofu" width="600" height="800" loading="lazy" hidden>
 <img data-place="lunch-lady" src="images/food/lunch-lady-2.jpg" alt="grilled chicken with a fried egg and shredded lettuce" width="600" height="800" loading="lazy" hidden>
 <img data-place="lunch-lady" src="images/food/lunch-lady-3.jpg" alt="ube cake with mango and a flaky pastry" width="600" height="800" loading="lazy" hidden>
