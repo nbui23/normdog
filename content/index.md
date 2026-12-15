@@ -86,7 +86,7 @@ i get pretty obsessive about whatever i'm into at the time and usually stick wit
 
 ## work {#work}
 
-10 software teams across retail, games, design software, health, geospatial, and the public sector. email me or message me on [linkedin](https://www.linkedin.com/in/nbui23/) if you want to ask me anything about this. the latest three:
+10 software teams across retail, games, design software, health, geographic information systems, and the public sector. email me or message me on [linkedin](https://www.linkedin.com/in/nbui23/) if you want to ask me anything about this. the latest three:
 
 - canadian tire corporation, software developer, jul 2026–present
 - electronic arts, software developer intern, may–aug 2025
