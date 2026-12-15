@@ -361,7 +361,7 @@ pre {
     pointer-events: none;
 }
 
-/* Homepage: "beli list" opens a till receipt of favourite restaurants (a native popover, no script). */
+/* Homepage: "beli list" opens a till receipt of favourite restaurants (a native popover; scripts/receipt.js adds the photos). */
 .receipt-open {
     padding: 0;
     border: 0;
@@ -382,14 +382,50 @@ pre {
     /* Torn bottom edge. */
     mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%;
 }
-.receipt::backdrop { background: rgb(0 0 0 / 0.2); }
+/* The popover holds the receipt and, once a line is picked, the photo plate beside it. */
+.receipt-pop { padding: 1em; border: 0; background: none; overflow: visible; }
+.receipt-pop:popover-open { display: flex; align-items: flex-start; }
+.receipt-pop::backdrop { background: rgb(0 0 0 / 0.2); }
 .receipt p { display: flex; justify-content: space-between; gap: 1em; margin: 0.15em 0; }
 .receipt span:last-child { text-align: right; }
 .receipt .receipt-head { justify-content: center; }
 .receipt hr { border-top: 1px dashed #222; margin: 0.8em 0; }
 /* It feeds out of the printer top first. */
 @media (prefers-reduced-motion: no-preference) {
-    .receipt:popover-open { animation: receipt-print 0.7s steps(14); }
+    .receipt-pop:popover-open .receipt { animation: receipt-print 0.7s steps(14); }
+    .plate:not([hidden]) { animation: plate-out 0.3s ease-out; }
 }
 @keyframes receipt-print { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes plate-out { from { translate: -40px; opacity: 0; } }
+.receipt { position: relative; z-index: 1; }
+.receipt [data-place] { cursor: pointer; }
+.receipt [data-place] span:first-child { text-decoration: underline dotted; }
+.receipt .hot { margin-inline: -0.3em; padding-inline: 0.3em; background: #222; color: #fbfaf6; }
+.receipt [data-place]:focus-visible { outline: 2px solid #00e; }
+/* A full-colour photo that slides out from behind the receipt, captioned like the receipt. */
+.plate { width: 300px; margin: 2em 0 0 -10px; padding: 10px 10px 12px; background: #111; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+.plate img:not([hidden]) { display: block; width: 100%; height: auto; cursor: pointer; }
+.plate figcaption { margin-top: 8px; color: #ddd; font: 12px/1.6 "Courier New", Courier, monospace; text-align: center; }
+.plate button { padding: 0 0.6em; border: 0; background: none; color: #888; font: inherit; cursor: pointer; }
+.plate button:hover, .plate button:focus-visible { color: #fff; }
+/* Phones: the receipt sits at the top and the plate is a sheet that slides up from the bottom edge. */
+@media (max-width: 700px) {
+    .receipt-pop { margin-top: 0; }
+    .plate {
+        position: fixed;
+        inset: auto 0 0;
+        width: auto;
+        margin: 0;
+        padding: 12px 12px calc(10px + env(safe-area-inset-bottom));
+        border-radius: 14px 14px 0 0;
+        z-index: 2;
+    }
+    .plate img:not([hidden]) { aspect-ratio: 4 / 3; max-height: 42vh; object-fit: cover; border-radius: 6px; }
+    .plate figcaption { font-size: 13px; }
+    .plate button { padding: 0.4em 1em; }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+    .plate:not([hidden]) { animation: plate-up 0.3s ease-out; }
+}
+@keyframes plate-up { from { translate: 0 100%; } }
 .receipt a, .receipt a:visited { color: inherit; }

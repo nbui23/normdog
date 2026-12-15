@@ -2,7 +2,7 @@
 title: Norman Bui
 description: Norman Bui, a software developer in Toronto. Books, bouldering, and whatever I'm interested in lately.
 head: index.head.html
-scripts: scripts/aim.js
+scripts: scripts/aim.js, scripts/receipt.js
 ---
 
 <!--
@@ -35,21 +35,43 @@ lately i'm trying to distance myself from doomscrolling, so i've gotten back int
 
 since moving to toronto (from ottawa) i've also been hitting a lot of places off my <button class="receipt-open" popovertarget="receipt">beli list</button>. my favourite bites have been [bà nội](https://share.google/wd833O9AwHAhMEp1v)'s butter tart and the crab fried rice from [the lunch lady of saigon](https://share.google/YnJMEjCBVCJsVc1E1) but i'm always open to suggestions :)
 
-<div popover id="receipt" class="receipt">
+<div popover id="receipt" class="receipt-pop">
+<div class="receipt">
 <p class="receipt-head">norman's favourites</p>
 <hr>
-<p><span>thirteen water</span><span>manhattan</span></p>
-<p><span>bà nội</span><span>toronto</span></p>
-<p><span>blue willow</span><span>manhattan</span></p>
-<p><span>niigata katsudon tarekatsu</span><span>kyoto</span></p>
-<p><span>l'industrie pizzeria</span><span>williamsburg</span></p>
-<p><span>bánh xèo bà dưỡng</span><span>đà nẵng</span></p>
-<p><span>lunch lady of saigon</span><span>toronto</span></p>
+<p data-place="thirteen-water" tabindex="0"><span>thirteen water</span><span>manhattan</span></p>
+<p data-place="ba-noi" tabindex="0"><span>bà nội</span><span>toronto</span></p>
+<p data-place="blue-willow" tabindex="0"><span>blue willow</span><span>manhattan</span></p>
+<p data-place="tarekatsu" tabindex="0"><span>niigata katsudon tarekatsu</span><span>kyoto</span></p>
+<p data-place="lindustrie" tabindex="0"><span>l'industrie pizzeria</span><span>williamsburg</span></p>
+<p data-place="banh-xeo" tabindex="0"><span>bánh xèo bà dưỡng</span><span>đà nẵng</span></p>
+<p data-place="lunch-lady" tabindex="0"><span>lunch lady of saigon</span><span>toronto</span></p>
 <hr>
 <p><span>items</span><span>7</span></p>
 <p><span>order</span><span>no particular</span></p>
 <p class="receipt-head">thank you, come again</p>
 <p class="receipt-head"><a href="https://beliapp.co/app/normdog" target="_blank" rel="noopener noreferrer">beliapp.co/app/normdog</a></p>
+</div>
+<figure class="plate" hidden>
+<img data-place="thirteen-water" src="images/food/thirteen-water-1.jpg" alt="seared toro nigiri topped with chopped tuna, caviar and chives" width="600" height="800" loading="lazy" hidden>
+<img data-place="thirteen-water" src="images/food/thirteen-water-2.jpg" alt="a chef torching a row of toro nigiri on a slate" width="600" height="800" loading="lazy" hidden>
+<img data-place="thirteen-water" src="images/food/thirteen-water-3.jpg" alt="aji nigiri with ginger and scallion" width="600" height="800" loading="lazy" hidden>
+<img data-place="thirteen-water" src="images/food/thirteen-water-4.jpg" alt="lean tuna nigiri under a slice of truffle" width="600" height="800" loading="lazy" hidden>
+<img data-place="ba-noi" src="images/food/ba-noi-1.jpg" alt="a butter tart with flaky salt, held up on the sidewalk" width="600" height="800" loading="lazy" hidden>
+<img data-place="ba-noi" src="images/food/ba-noi-2.jpg" alt="a salted chocolate chip cookie in a takeout box" width="600" height="800" loading="lazy" hidden>
+<img data-place="blue-willow" src="images/food/blue-willow-1.jpg" alt="dry-fried green beans on a blue and white plate" width="600" height="800" loading="lazy" hidden>
+<img data-place="blue-willow" src="images/food/blue-willow-2.jpg" alt="mapo tofu in a blue and white bowl" width="600" height="800" loading="lazy" hidden>
+<img data-place="blue-willow" src="images/food/blue-willow-3.jpg" alt="a clay mortar with a wooden pestle at the table" width="600" height="800" loading="lazy" hidden>
+<img data-place="tarekatsu" src="images/food/tarekatsu-1.jpg" alt="a tarekatsu rice bowl with miso soup, cabbage salad and curry sauce on a wooden tray" width="600" height="800" loading="lazy" hidden>
+<img data-place="lindustrie" src="images/food/lindustrie-1.jpg" alt="a close-up of pizza with burrata, basil and parmesan" width="600" height="800" loading="lazy" hidden>
+<img data-place="lindustrie" src="images/food/lindustrie-2.jpg" alt="a whole pizza with burrata and basil on a wooden table" width="600" height="800" loading="lazy" hidden>
+<img data-place="banh-xeo" src="images/food/banh-xeo-1.jpg" alt="a plate of crispy yellow bánh xèo with dipping sauce, chilies and cucumber" width="600" height="800" loading="lazy" hidden>
+<img data-place="banh-xeo" src="images/food/banh-xeo-2.jpg" alt="grilled pork wrapped in charred leaves on a blue fish plate, with rice paper and green mango" width="600" height="800" loading="lazy" hidden>
+<img data-place="lunch-lady" src="images/food/lunch-lady-1.jpg" alt="sliced duck with crispy noodles, a crispy pancake with herbs, and fried tofu" width="600" height="800" loading="lazy" hidden>
+<img data-place="lunch-lady" src="images/food/lunch-lady-2.jpg" alt="grilled chicken with a fried egg and shredded lettuce" width="600" height="800" loading="lazy" hidden>
+<img data-place="lunch-lady" src="images/food/lunch-lady-3.jpg" alt="ube cake with mango and a flaky pastry" width="600" height="800" loading="lazy" hidden>
+<figcaption><span class="plate-name"></span><br><button type="button" data-step="-1" aria-label="previous photo">←</button> <span class="plate-count"></span> <button type="button" data-step="1" aria-label="next photo">→</button></figcaption>
+</figure>
 </div>
 
 i've been bouldering on and off for over four years and despite tearing my rotator cuff, a subluxed shoulder, and perpetually tweaky finger tendons, i keep coming back to just do <span class="g-v4">v4</span>. my current home gym is [boulderz toronto](https://share.google/6Z52KXdTR942OGavQ) but i'll always love going to [altitude kanata](https://share.google/2vyUzrhBG4iMXXwHT) and [klimat 2](https://share.google/mT5EIayGmoJBYYcO0).
