@@ -420,12 +420,13 @@ pre {
 .receipt span:last-child { text-align: right; }
 .receipt .receipt-head { justify-content: center; }
 .receipt hr { border-top: 1px dashed #222; margin: 0.8em 0; }
-/* It feeds out of the printer top first. */
+/* It feeds up out of a printer slot at its torn bottom edge: the header comes out first and the
+   paper rises a line at a time, so the printed text moves with it instead of being wiped in. */
 @media (prefers-reduced-motion: no-preference) {
-    .receipt-pop:popover-open .receipt { animation: receipt-print 0.7s steps(14); }
+    .receipt-pop:popover-open .receipt { animation: receipt-print 1.1s steps(22); }
     .plate:not([hidden]) { animation: plate-out 0.3s ease-out; }
 }
-@keyframes receipt-print { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes receipt-print { from { translate: 0 100%; clip-path: inset(0 0 100% 0); } to { translate: 0; clip-path: inset(0); } }
 @keyframes plate-out { from { translate: -40px; opacity: 0; } }
 .receipt { position: relative; z-index: 1; }
 .receipt [data-place] { cursor: pointer; }
