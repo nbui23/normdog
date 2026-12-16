@@ -460,4 +460,6 @@ pre {
 }
 @keyframes plate-up { from { translate: 0 100%; } }
 .receipt a, .receipt a:visited { color: inherit; }
+/* An × in the top corner, so phones (where tapping outside may not close a popover) have a way out. */
+.receipt-close { position: absolute; top: 0.3em; right: 0.4em; padding: 0.2em 0.45em; border: 0; background: none; color: #222; font: 20px/1 "Courier New", Courier, monospace; cursor: pointer; }
 

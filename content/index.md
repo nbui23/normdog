@@ -37,6 +37,7 @@ scripts: scripts/aim.js, scripts/receipt.js
 
 <div popover id="receipt" class="receipt-pop">
 <div class="receipt">
+<button class="receipt-close" popovertarget="receipt" popovertargetaction="hide" aria-label="close">×</button>
 <p class="receipt-head">norman's favourites</p>
 <hr>
 <p data-place="thirteen-water" tabindex="0"><span>thirteen water</span><span><a href="https://www.google.com/maps/search/?api=1&amp;query=Thirteen%20Water%2C%20New%20York%2C%20NY" target="_blank" rel="noopener noreferrer" title="open in google maps">manhattan</a></span></p>
