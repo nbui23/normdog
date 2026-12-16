@@ -439,26 +439,19 @@ pre {
 .plate figcaption { margin-top: 8px; color: #ddd; font: 12px/1.6 "Courier New", Courier, monospace; text-align: center; }
 .plate button { padding: 0 0.6em; border: 0; background: none; color: #888; font: inherit; cursor: pointer; }
 .plate button:hover, .plate button:focus-visible { color: #fff; }
-/* Phones: the receipt sits at the top and the plate is a sheet that slides up from the bottom edge. */
+/* Phones: the receipt sits at the top and scrolls, and a picked line opens its photos inside the
+   receipt, right under the line (scripts/receipt.js moves the plate there). */
 @media (max-width: 700px) {
-    .receipt-pop { margin-top: 0; }
-    .plate {
-        position: fixed;
-        inset: auto 0 0;
-        width: auto;
-        margin: 0;
-        padding: 12px 12px calc(10px + env(safe-area-inset-bottom));
-        border-radius: 14px 14px 0 0;
-        z-index: 2;
-    }
-    .plate img:not([hidden]) { aspect-ratio: 4 / 3; max-height: 42vh; object-fit: cover; border-radius: 6px; }
+    .receipt-pop { margin-top: 0; max-height: 100dvh; overflow-y: auto; }
+    .plate { width: auto; margin: 0.3em -0.4em 0.8em; padding: 8px 8px 4px; }
+    .plate img:not([hidden]) { aspect-ratio: 1; object-fit: cover; }
     .plate figcaption { font-size: 13px; }
-    .plate button { padding: 0.4em 1em; }
+    .plate button { padding: 0.5em 1.2em; }
 }
 @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
-    .plate:not([hidden]) { animation: plate-up 0.3s ease-out; }
+    .plate:not([hidden]) { animation: plate-open 0.25s ease-out; }
 }
-@keyframes plate-up { from { translate: 0 100%; } }
+@keyframes plate-open { from { opacity: 0; translate: 0 -8px; } }
 .receipt a, .receipt a:visited { color: inherit; }
 /* An × in the top corner, so phones (where tapping outside may not close a popover) have a way out. */
 .receipt-close { position: absolute; top: 0.3em; right: 0.4em; padding: 0.2em 0.45em; border: 0; background: none; color: #222; font: 20px/1 "Courier New", Courier, monospace; cursor: pointer; }
