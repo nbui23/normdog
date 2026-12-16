@@ -439,6 +439,7 @@ pre {
 .plate figcaption { margin-top: 8px; color: #ddd; font: 12px/1.6 "Courier New", Courier, monospace; text-align: center; }
 .plate button { padding: 0 0.6em; border: 0; background: none; color: #888; font: inherit; cursor: pointer; }
 .plate button:hover, .plate button:focus-visible { color: #fff; }
+.plate-map, .plate-map:visited { color: #ddd; }
 /* Phones: the receipt sits at the top and scrolls, and a picked line opens its photos inside the
    receipt, right under the line (scripts/receipt.js moves the plate there). */
 @media (max-width: 700px) {
@@ -447,6 +448,8 @@ pre {
     .plate img:not([hidden]) { aspect-ratio: 1; object-fit: cover; }
     .plate figcaption { font-size: 13px; }
     .plate button { padding: 0.5em 1.2em; }
+    .receipt [data-place] a { pointer-events: none; text-decoration: none; }
+    .plate-map { display: inline-block; padding: 0.4em 0.2em; }
 }
 @media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
     .plate:not([hidden]) { animation: plate-open 0.25s ease-out; }

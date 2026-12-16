@@ -73,7 +73,7 @@ scripts: scripts/aim.js, scripts/receipt.js
 <img data-place="lunch-lady" src="images/food/lunch-lady-1.jpg" alt="sliced duck with crispy noodles, a crispy pancake with herbs, and fried tofu" width="600" height="800" loading="lazy" hidden>
 <img data-place="lunch-lady" src="images/food/lunch-lady-2.jpg" alt="grilled chicken with a fried egg and shredded lettuce" width="600" height="800" loading="lazy" hidden>
 <img data-place="lunch-lady" src="images/food/lunch-lady-3.jpg" alt="ube cake with mango and a flaky pastry" width="600" height="800" loading="lazy" hidden>
-<figcaption><span class="plate-name"></span><br><button type="button" data-step="-1" aria-label="previous photo">←</button> <span class="plate-count"></span> <button type="button" data-step="1" aria-label="next photo">→</button></figcaption>
+<figcaption><span class="plate-name"></span> · <a class="plate-map" target="_blank" rel="noopener noreferrer">map ↗</a><br><button type="button" data-step="-1" aria-label="previous photo">←</button> <span class="plate-count"></span> <button type="button" data-step="1" aria-label="next photo">→</button></figcaption>
 </figure>
 </div>
 

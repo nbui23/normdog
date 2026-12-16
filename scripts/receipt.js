@@ -1,7 +1,8 @@
 // The beli receipt's photo plate. Hovering, focusing or tapping a line that has photos slides the
 // plate out beside the receipt with that place's first photo; the arrows, a tap on the photo or
 // the arrow keys step through the rest. On phones the plate opens inside the receipt under its line
-// instead, and tapping that line again closes it. Without JS the receipt still opens, just without photos.
+// instead, and tapping that line again closes it. There the city is not a link (it filled half of each
+// line, so taps opened maps instead of photos): the plate's map link carries it. Without JS the receipt still opens, just without photos.
 const pop = document.getElementById('receipt');
 const plate = pop?.querySelector('.plate');
 
@@ -22,6 +23,7 @@ if (plate) {
         const row = rows.find(r => r.dataset.place === place);
         rows.forEach(r => r.classList.toggle('hot', r === row));
         plate.querySelector('.plate-name').textContent = [...row.children].map(c => c.textContent).join(' · ');
+        plate.querySelector('.plate-map').href = row.querySelector('a').href;
         plate.querySelector('.plate-count').textContent = `${index + 1}/${own.length}`;
         plate.hidden = false;
         if (phone.matches) {
